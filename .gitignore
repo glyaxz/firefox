@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.local
+*.env
+
+# Volúmenes y datos locales
+/config/
+*.log
+*.sqlite
+*.db
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

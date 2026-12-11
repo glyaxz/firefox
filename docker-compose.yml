@@ -1,0 +1,27 @@
+services:
+  firefox:
+    image: jlesage/firefox:latest
+    container_name: firefox
+    init: true
+    shm_size: ${SHM_SIZE}
+    cpus: ${CPUS}
+    mem_limit: ${MEM_LIMIT}
+    mem_reservation: ${MEM_RESERVATION}
+    pids_limit: ${PIDS_LIMIT}
+    ports:
+      - "5800:5800"
+    devices:
+      - "/dev/dri:/dev/dri"
+      - "/dev/snd:/dev/snd"
+    environment:
+      TZ: ${TZ}
+      WEB_AUDIO: "${WEB_AUDIO}"
+      LIBVA_DRIVER_NAME: ${LIBVA_DRIVER_NAME}
+      DISPLAY_WIDTH: ${DISPLAY_WIDTH}
+      DISPLAY_HEIGHT: ${DISPLAY_HEIGHT}
+      KEEP_APP_RUNNING: "${KEEP_APP_RUNNING}"
+    volumes:
+      - ${FIREFOX_CONFIG_PATH}:/config:rw
+    security_opt:
+      - "no-new-privileges:true"
+    restart: unless-stopped
